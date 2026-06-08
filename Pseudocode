@@ -1,0 +1,63 @@
+// --- DECLARATIONS & CONSTANTS ---
+
+TYPE Body
+    DECLARE mass: REAL
+    DECLARE position_x, position_y: REAL
+    DECLARE previous_position_x, previous_position_y: REAL
+    DECLARE acceleration_x, acceleration_y: REAL
+    DECLARE force_x, force_y: REAL
+ENDTYPE
+
+DECLARE Bodies: ARRAY[1:N] OF Body
+DECLARE t: REAL
+
+CONSTANT G = 6.67e-11
+CONSTANT dt = [very small value]
+
+// --- INITIALIZATION ---
+
+FOR i ← 1 TO N
+    INPUT Bodies[i].mass
+    INPUT Bodies[i].position_x
+    INPUT Bodies[i].position_y
+    Bodies[i].previous_position_x ← Bodies[i].position_x
+    Bodies[i].previous_position_y ← Bodies[i].position_y
+    Bodies[i].force_x ← 0
+    Bodies[i].force_y ← 0
+NEXT i
+
+t ← 0
+
+\\ MAIN LOOP
+
+REPEAT
+    FOR i ← 1 TO N
+        Bodies[i].force_x ← 0
+        Bodies[i].force_y ← 0
+    NEXT i
+
+    FOR i ← 1 TO N
+        FOR j ← 1 TO N
+            IF i <> j THEN
+                F_x, F_y = calculate_force(Bodies[i].position_x, Bodies[i].position_y, Bodies[j].position_x, Bodies[j].position_y)
+                Bodies[i].force_x ← Bodies[i].force_x + F_x
+                Bodies[i].force_y ← Bodies[i].force_y + F_y
+            ENDIF
+        NEXT j
+    NEXT i
+
+    FOR i ← 1 TO N 
+        Bodies[i].acceleration_x ← Bodies[i].force_x / Bodies[i].mass
+        Bodies[i].acceleration_y ← Bodies[i].force_y / Bodies[i].mass
+
+        x_temp ← Bodies[i].position_x
+        Bodies[i].position_x ← 2*Bodies[i].position_x - Bodies[i].previous_position_x + 0.5*Bodies[i].acceleration_x*dt²
+        Bodies[i].previous_position_x ← x_temp
+
+        y_temp ← Bodies[i].position_y
+        Bodies[i].position_y ← 2*Bodies[i].position_y - Bodies[i].previous_position_y + 0.5*Bodies[i].acceleration_y*dt²
+        Bodies[i].previous_position_y ← y_temp
+    NEXT i
+
+    t ← t + dt 
+UNTIL t > max_time

@@ -1,0 +1,29 @@
+body.py
+
+Body class stores: position, previous_position, acceleration, mass
+Body methods: update_position_verlet(dt), set_acceleration(ax, ay), reset_acceleration()
+
+force_calculator.py
+
+calculate_force(body1, body2, G) → returns (Fx, Fy)
+Or a ForceCalculator class with methods (more flexible for later optimization)
+
+simulator.py
+
+Simulator class manages: list of bodies, timestep, G
+Simulator methods: step(dt) orchestrates the full timestep
+
+Loop through all body pairs
+Calculate forces via ForceCalculator
+Accumulate accelerations
+Tell each body to update itself
+
+visualization.py
+
+Handles Pygame/matplotlib rendering
+Takes Simulator state, draws it
+
+main.py
+
+Creates Simulator, creates bodies with initial conditions
+Runs loop: simulator.step(dt) then visualize()
